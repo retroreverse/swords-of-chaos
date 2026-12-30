@@ -1040,6 +1040,8 @@ short follow(void) {
 */
 void Flee(void) {
   short exit;
+  short tries = 0;
+  short orig_loc = me.location;
 
   prfmsg(MSG518);
   sprintf(str, getmsg(MSG519), me.name);
@@ -1084,7 +1086,11 @@ void Flee(void) {
         me.location = 0;
       }
     }
-  } while (me.location == 0);
+  } while (me.location == 0 && ++tries < 64);
+
+  if (me.location == 0) {
+    me.location = orig_loc;
+  }
 
   me.location = Closet_Check(me.location);
   move_me_to(me.location, CLEAR_OLD);
