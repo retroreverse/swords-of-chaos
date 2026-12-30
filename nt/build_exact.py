@@ -41,11 +41,15 @@ def check_sources():
     print('ZERO_ASM, no hex byte arrays:', len(files), 'C and header files')
 
 
-def main(clock=True):
-    assert hashlib.sha256(TARGET.read_bytes()).hexdigest() == TARGET_SHA256
-    check_sources()
-    borland.bcc32([ROOT / 'src/nt' / (u + '.C') for u in UNITS], HERE / 'OBJ', CFLAGS,
-                  [ROOT / 'src/nt', ROOT / 'sdk', BC / 'INCLUDE'], 'UNITS.LOG')
+def main(clock=True, patched=False):
+    if not patched:
+        assert hashlib.sha256(TARGET.read_bytes()).hexdigest() == TARGET_SHA256
+    src_dir = HERE.parent / 'src' if (HERE.parent / 'src').exists() else ROOT / 'src/nt'
+    sdk_inc = Path.home().joinpath('agent/dedos/reconstructions/lord-nt-decomp/vendor/inc')
+    if not patched:
+        check_sources()
+    borland.bcc32([src_dir / (u + '.C') for u in UNITS], HERE / 'OBJ', CFLAGS,
+                  [src_dir, sdk_inc, BC / 'INCLUDE'], 'UNITS.LOG')
     (HERE / 'MUICHAOS.DEF').write_text(DEF)
     objects = [LINK_BC / 'LIB/C0D32.OBJ'] + [HERE / 'OBJ' / (u + '.obj') for u in UNITS]
     stem = Path(OUTPUT).stem
@@ -56,8 +60,11 @@ def main(clock=True):
         '+'.join(map(borland.win, LIBRARIES)) + ',' +
         borland.win(HERE / 'MUICHAOS.DEF') + '\n')
     borland.tlink32(HERE / 'EXACT.RSP', HERE / OUTPUT, 'EXACT.LOG', clock)
+    if patched:
+        print('PATCHED_BUILD_OK:', HERE / OUTPUT)
+        return 0
     return verify_exact.main()
 
 
 if __name__ == '__main__':
-    raise SystemExit(main('--no-clock' not in sys.argv))
+    raise SystemExit(main('--no-clock' not in sys.argv, '--patched' in sys.argv))
