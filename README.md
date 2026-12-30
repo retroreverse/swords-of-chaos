@@ -45,3 +45,8 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
 
 - **`v2.x`:** Swords of Chaos v2.x (MBBS 6.2 / WG2 DOS MUICHAOS.DLL byte-exact)
 - **`v3.0`:** Swords of Chaos v3.0 (Unified DOS + NT #ifdef GCWINNT MUICHAOS.DLL byte-exact)
+
+## Release Notes (Patched / Dual-Platform)
+
+See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug fixes, and DOS/NT design choices.
+- **Forced-Flee Infinite Loop Hang (`S5`):** Bounded the `do { ... } while (me.location == 0)` exit-selection loop in `src/MOVING.C` (`Flee()`) to 64 attempts with safe fallback to `orig_loc`, preventing a full BBS host hang when a player is feared/fleeing in a room with no usable visible exits.
