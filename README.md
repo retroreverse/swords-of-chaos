@@ -50,3 +50,4 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
 
 See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug fixes, and DOS/NT design choices.
 - **Forced-Flee Infinite Loop Hang (`S5`):** Bounded the `do { ... } while (me.location == 0)` exit-selection loop in `src/MOVING.C` (`Flee()`) to 64 attempts with safe fallback to `orig_loc`, preventing a full BBS host hang when a player is feared/fleeing in a room with no usable visible exits.
+- **256-Line Concurrency (`HEADER.H`):** Raised `MAX_CHANNELS` from `101` to `257` (256 ordinary player slots + 1 monitor slot) so `MAXUSER=256` is no longer clamped to 100 players.

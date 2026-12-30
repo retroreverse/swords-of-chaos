@@ -146,7 +146,7 @@
 /* limits */
 
 #define NTERMS globals->maxuser
-#define MAX_CHANNELS 101
+#define MAX_CHANNELS 257
 
 #define NUM_OFFICES 4
 #define EQUIP_ONLY 1
