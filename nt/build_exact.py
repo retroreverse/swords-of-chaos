@@ -20,7 +20,10 @@ CFLAGS = ['-c', '-3', '-Od', '-k-', '-a4', '-d', '-K', '-w-', '-DGCWINNT']
 LIBRARIES = [LINK_BC / 'LIB/CW32MTI.LIB', LINK_BC / 'LIB/IMPORT32.LIB',
              SDK / 'wgserver.lib', SDK / 'galgsbl.lib']
 DEF = 'LIBRARY MUICHAOS\n'
-UNITS = [u['name'] for u in json.loads((ROOT / 'nt_manifest.json').read_text())['units']]
+_manifest = ROOT / 'nt_manifest.json'
+UNITS = ([u['name'] for u in json.loads(_manifest.read_text())['units']]
+         if _manifest.exists()
+         else sorted(p.stem for p in (HERE.parent / 'src').glob('*.C')))
 
 
 def check_sources():
