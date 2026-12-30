@@ -1,0 +1,50 @@
+{
+  "target": "/home/retroreverse/agent/wgmod/wg312-recovery/nt-module-registration/samples/swordschaos3nt__MUICHAOS.DLL",
+  "candidate": "/home/retroreverse/agent/dedos/reconstructions/soc-nt-decomp/build/whole-dll/muichaos.DLL",
+  "target_sha256": "c48d93acb0e591a186924267b41e4f90baf531842e2cf5ee311e6fa88f111421",
+  "candidate_sha256": "c48d93acb0e591a186924267b41e4f90baf531842e2cf5ee311e6fa88f111421",
+  "target_bytes": 430080,
+  "candidate_bytes": 430080,
+  "whole_file_byte_differences": 0,
+  "identical": true,
+  "target_timestamp": "0x3acf2342",
+  "candidate_timestamp": "0x3acf2342",
+  "regions": [
+    {
+      "name": "PE header",
+      "target_bytes": 1536,
+      "candidate_bytes": 1536,
+      "byte_differences": 0
+    },
+    {
+      "name": "CODE",
+      "target_bytes": 388096,
+      "candidate_bytes": 388096,
+      "byte_differences": 0
+    },
+    {
+      "name": "DATA",
+      "target_bytes": 14848,
+      "candidate_bytes": 14848,
+      "byte_differences": 0
+    },
+    {
+      "name": ".idata",
+      "target_bytes": 3072,
+      "candidate_bytes": 3072,
+      "byte_differences": 0
+    },
+    {
+      "name": ".edata",
+      "target_bytes": 3584,
+      "candidate_bytes": 3584,
+      "byte_differences": 0
+    },
+    {
+      "name": ".reloc",
+      "target_bytes": 18432,
+      "candidate_bytes": 18432,
+      "byte_differences": 0
+    }
+  ]
+}

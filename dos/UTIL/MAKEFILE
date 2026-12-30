@@ -1,0 +1,21 @@
+.path.obj=\bbsv6\muichaos\util
+
+CFILES= \
+	editor.c
+
+OFILES= \
+	editor.obj
+
+HFILES= ..\INCLUDE\HEADER.h
+
+CFLAGS= @\bbsv6\muichaos\util\cl.cfg -I..\.. -I..\INCLUDE -I..\..\SRC
+
+editor: $(OFILES)
+
+socedit.exe: \
+	$(OFILES) \
+	\bbsv6\dlib\galimp.lib \bbsv6\dlib\gsblimp.lib \
+	\run286\bc4\lib\phapi.lib \bbsv6\dlib\galmsg.def
+	lnk editor
+
+$(OFILES): $(HFILES)

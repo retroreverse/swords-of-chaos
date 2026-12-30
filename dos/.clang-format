@@ -1,0 +1,7 @@
+---
+Language: Cpp
+BasedOnStyle: Google
+InsertBraces: true
+# stdafx.h has to come first, and the Windows headers in it in their order.
+SortIncludes: Never
+...
