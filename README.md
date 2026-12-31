@@ -28,11 +28,11 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Historical Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Original quirks are preserved on the `byte-exact` tag; all applied fixes are listed under **Release Notes** below.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **P1 (Shared `S5`/`S7`/`S10`):** Conditional infinite forced-flee loop when no usable exit exists (`Fear_Spell`/`Flee`); unchecked staging/index writes; zero cache size has no fallback.
   - **Layout & Data:** Widened NT strides (player 2656→2852 B, room 701→704 B, creature 188→192 B, item 111→120 B); `CRITFILE[471]` is Lv 285 `Lestat` in NT vs Lv 75 `grimskull` in DOS.
 - **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
