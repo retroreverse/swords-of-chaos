@@ -1,6 +1,6 @@
 {
-  "target": "/home/retroreverse/agent/wgmod/wg312-recovery/nt-module-registration/samples/swordschaos3nt__MUICHAOS.DLL",
-  "candidate": "/home/retroreverse/agent/dedos/reconstructions/soc-nt-decomp/build/whole-dll/muichaos.DLL",
+  "target": "<local-path>",
+  "candidate": "<repo-path>",
   "target_sha256": "c48d93acb0e591a186924267b41e4f90baf531842e2cf5ee311e6fa88f111421",
   "candidate_sha256": "c48d93acb0e591a186924267b41e4f90baf531842e2cf5ee311e6fa88f111421",
   "target_bytes": 430080,

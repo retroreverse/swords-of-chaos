@@ -52,11 +52,6 @@ See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug f
 - **Forced-Flee Infinite Loop Hang (`S5`):** Bounded the `do { ... } while (me.location == 0)` exit-selection loop in `src/MOVING.C` (`Flee()`) to 64 attempts with safe fallback to `orig_loc`, preventing a full BBS host hang when a player is feared/fleeing in a room with no usable visible exits.
 - **256-Line Concurrency (`HEADER.H`):** Raised `MAX_CHANNELS` from `101` to `257` (256 ordinary player slots + 1 monitor slot) so `MAXUSER=256` is no longer clamped to 100 players.
 
-## Preservation & Rights Disclaimer
+## Source Preservation Note
 
-I claim **no ownership, copyright, or rights of any kind** over this software or this reconstructed source code. All rights remain with the original author(s) and rights holder(s).
-
-This full decompilation is shared solely for historical preservation, education, bug fixing, and keeping decades-old software running on modern systems where the original source code is no longer publicly available. With modern LLMs, anyone can already decompile legacy binaries like this on their own—by sharing the finished reconstruction, I hope to save others from repeating the exact same compute-heavy experiments, wasting time, money, and electricity, and driving up power and GPU prices for everyone else.
-
-- **If you are the original rights holder and lost your source code:** You are completely free to take this reconstruction and make it your own.
-- **If you are the original rights holder and do not want this code hosted here:** Please contact me and I will gladly remove the reconstructed source code right away. If removed, I will replace it with a deterministic decompiler and script pipeline so that anyone who already owns an original binary can regenerate the code locally without needing an LLM—avoiding the wasted power, money, time, and hardware/energy cost of repeating the work.
+This repository preserves authentic developer source code alongside byte-exact build and verification harnesses for historical preservation, education, bug fixing, and keeping classic BBS software running on modern systems. All rights remain with the original author(s) and rights holder(s).

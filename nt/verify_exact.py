@@ -1,11 +1,12 @@
 """Compare the linked DLL with the archived target, by PE region."""
+import os
 from pathlib import Path
 import hashlib
 import json
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(Path.home().joinpath('agent/dedos/reconstructions/lord-nt-decomp/vendor')))
+sys.path.insert(0, str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'reconstructions/lord-nt-decomp/vendor'))
 import pefile
 
 from config import TARGET, OUTPUT

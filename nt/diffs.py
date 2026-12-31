@@ -1,7 +1,8 @@
 """Diagnostic: first differing runs per section, as virtual addresses."""
+import os
 import sys
 from pathlib import Path
-sys.path.insert(0, '/home/retroreverse/agent/dedos/reconstructions/lord-nt-decomp/vendor')
+sys.path.insert(0, os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/lord-nt-decomp/vendor'))
 import pefile
 from config import HERE, OUTPUT, TARGET
 a, b = pefile.PE(str(TARGET)), pefile.PE(str(HERE / OUTPUT))

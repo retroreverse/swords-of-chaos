@@ -6,6 +6,7 @@ import library and Worldgroup SDK import libraries on a private Wine session
 clock, so the linker stamps the archived PE time.  Nothing is patched after
 the link.
 """
+import os
 import hashlib
 import json
 import re
@@ -48,7 +49,7 @@ def main(clock=True, patched=False):
     if not patched:
         assert hashlib.sha256(TARGET.read_bytes()).hexdigest() == TARGET_SHA256
     src_dir = HERE.parent / 'src' if (HERE.parent / 'src').exists() else ROOT / 'src/nt'
-    sdk_inc = Path.home().joinpath('agent/dedos/reconstructions/lord-nt-decomp/vendor/inc')
+    sdk_inc = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'reconstructions/lord-nt-decomp/vendor/inc'
     if not patched:
         check_sources()
     borland.bcc32([src_dir / (u + '.C') for u in UNITS], HERE / 'OBJ', CFLAGS,
